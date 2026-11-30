@@ -10,7 +10,7 @@ For privacy, the three raw ZIP archives are **not** redistributed in this code b
 - `gps_bike_stationary.zip`
 - `gps_bike_full.zip`
 
-The ride ZIP must contain the Wahoo `.fit` file and all four Android GNSS Logger `.txt` logs, in their original internal phone folders.
+The ride ZIP must contain the Wahoo `.fit` file and all four Android GNSS Logger `.txt` logs, plus the Pixel 3 XL `.nmea` file, in their original internal phone folders.
 
 ## Setup and reproduce the results
 
@@ -31,6 +31,9 @@ python3 reproduce.py
 python3 raw_appendix/raw_gnss_analysis.py \
   --archive gps_bike_full.zip \
   --out outputs/raw
+
+# Cross-check Android GPS callbacks against valid NMEA navigation epochs
+python3 nmea_validation.py --archive gps_bike_full.zip --out outputs/nmea_summary.csv
 ```
 
 The main script writes `outputs/lap_metrics.csv`, `outputs/wahoo_disagreement.csv`, `outputs/wahoo_track.csv`, and processed GPS position CSVs for each phone. The raw appendix writes `outputs/raw/raw_quality_by_lap.csv` and `outputs/raw/raw_measurement_quality.png`.
@@ -46,8 +49,20 @@ The main script writes `outputs/lap_metrics.csv`, `outputs/wahoo_disagreement.cs
 5. GPS position availability: `Fix` rows from `GPS` provider only. `FLP`/`NLP` are not independent GNSS observations. Interpolation across gaps greater than 2.5 s is suppressed for Wahoo comparison.
 6. Distances are haversine differences to the Wahoo GNSS trajectory, **not absolute positioning errors**. The track-to-track clock correction was estimated using a phone trajectory, so these are exploratory agreement metrics.
 7. No pseudorange solution or residual estimation was performed; raw observation availability was audited instead. This avoids overstating precision where receiver clocks and ephemerides are not independently validated.
-8. Missing Huawei lap 4 and Pixel 3 XL GPS gaps are preserved as missing observations, never imputed.
+8. Missing Huawei lap 4 and gaps in the Pixel 3 XL Android `Fix,GPS` *callback stream* are preserved as missing callback observations, never imputed. These callback gaps must not be interpreted as missing receiver position solutions; see the separate NMEA validation.
 
 ## Responsible use and publication
 
 The private raw files contain precise location history. Do not publish those without reviewing privacy. The original data should remain immutable. To meet a rubric requiring an *online* code link, upload **this source-only bundle** to a repository you control, then place that permanent URL in the final PDF's Code Availability section. The PDF additionally contains this ZIP as an embedded attachment.
+
+## Pixel 3 XL NMEA cross-check (Lap 4, jersey pocket)
+
+The Android `Fix,GPS` callback stream contains 83 records in the aligned Lap 4 window. A separate NMEA log contains 394 valid RMC messages and 394 valid GGA messages (paired navigation messages, not 788 independent fixes). The time window is 392 seconds using the report's empirical -43 s clock alignment; message delivery/arrival timestamps can differ from the underlying solution epochs. Thus **83 Android callbacks does not mean that GPS positions were available only 21% of the time**.
+
+Reproduce the comparison with:
+
+```bash
+python3 nmea_validation.py --archive gps_bike_full.zip --out outputs/nmea_summary.csv
+```
+
+This script outputs only aggregate counts, without publishing coordinates. The main Wahoo comparison intentionally uses Android `Fix,GPS` callbacks for consistent cross-device processing, but this can undercount available Pixel 3 XL navigation epochs in the jersey lap. The older `raw_vs_fix_coverage.png` graphic was removed to avoid confusing callback availability with positioning availability.
