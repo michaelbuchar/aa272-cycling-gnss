@@ -28,7 +28,7 @@ The CSV and figure bundled here are the reference output.
 - `pseudorange-rate uncertainty`: the Android-reported
   `PseudorangeRateUncertaintyMetersPerSecond` median, a *reported* uncertainty,
   not an empirical error or a true pseudorange residual.
-- GPS fix availability: GPS-only `Fix` events in the phone location stream.
+- Android GPS callback availability: GPS-only `Fix` events in the phone location stream. This is **not equivalent** to the availability of independently logged NMEA position solutions.
 - Recorded paths displayed in the appendix use GPS-only **processed** fixes,
   not an independently solved trajectory from raw pseudorange observations.
 
@@ -43,3 +43,7 @@ and signal corrections, screening, and a validated positioning solver.
 The full study has one ride and a sequential crossover; observations are
 correlated within satellite and time, and differences cannot be attributed
 solely to placement. The Wahoo is not surveyed ground truth.
+
+## Additional NMEA validation
+
+Run `python3 nmea_validation.py --archive gps_bike_full.zip --out outputs/nmea_summary.csv` from the repository root. For Pixel 3 XL in the jersey pocket on Lap 4, 83 Android `Fix,GPS` callbacks were found, while 394 valid NMEA RMC records and 394 valid GGA records were recorded (paired messages, not separate fixes). This disproves interpreting the 21% callback rate as 21% position-solution availability. The result depends on an empirically aligned window, so callback delivery times need not coincide exactly with solution epochs.
