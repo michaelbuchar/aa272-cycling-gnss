@@ -1,0 +1,14 @@
+# macOS and Python build artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated outputs and sensitive input GNSS tracks
+outputs/
+raw_results/
+gps_*.zip
+*.fit
+gnss_log*.txt

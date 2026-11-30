@@ -12,15 +12,30 @@ For privacy, the three raw ZIP archives are **not** redistributed in this code b
 
 The ride ZIP must contain the Wahoo `.fit` file and all four Android GNSS Logger `.txt` logs, in their original internal phone folders.
 
-## Run
+## Setup and reproduce the results
 
-```
-python -m pip install -r requirements.txt
-python audit_zip.py
-python reproduce.py
+Requires Python 3.10+ (tested with Python 3); the code uses `pandas`, `numpy`, and `matplotlib`.
+
+Place the original private ZIP archives next to `reproduce.py` (see **Input data**). Run all commands from the repository root:
+
+```bash
+python3 -m pip install -r requirements.txt
+
+# Audit the three data archives (record types / device headers)
+python3 audit_zip.py
+
+# Process the outdoor pilot and full cycling crossover
+python3 reproduce.py
+
+# Analyze Pixel 2 and Pixel 3 XL raw GPS measurement quality
+python3 raw_appendix/raw_gnss_analysis.py \
+  --archive gps_bike_full.zip \
+  --out outputs/raw
 ```
 
-Outputs include `outputs/lap_metrics.csv`, `outputs/wahoo_disagreement.csv`, `outputs/wahoo_track.csv`, and per-phone GPS tracks.
+The main script writes `outputs/lap_metrics.csv`, `outputs/wahoo_disagreement.csv`, `outputs/wahoo_track.csv`, and processed GPS position CSVs for each phone. The raw appendix writes `outputs/raw/raw_quality_by_lap.csv` and `outputs/raw/raw_measurement_quality.png`.
+
+**Note:** The raw appendix is a measurement-quality analysis, *not* a raw-pseudorange solution. It does not reconstruct independent trajectories. The recorded trajectory plot uses Android GPS-only processed fixes. Full results require the unpublished private ZIP archives.
 
 ## Documented analysis choices
 
