@@ -1,4 +1,4 @@
-"""AA272: reproducible Pixel raw GNSS quality analysis (no public trajectory data).
+"""AA272: reproducible Pixel raw GNSS quality analysis (no public trajectory data)
 
 Usage:
  python raw_gnss_analysis.py --archive gps_bike_full.zip --out raw_results
