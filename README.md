@@ -34,6 +34,9 @@ python3 raw_appendix/raw_gnss_analysis.py \
 
 # Cross-check Android GPS callbacks against valid NMEA navigation epochs
 python3 nmea_validation.py --archive gps_bike_full.zip --out outputs/nmea_summary.csv
+
+# Generate four separate lap figures and a combined appendix figure
+python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps
 ```
 
 The main script writes `outputs/lap_metrics.csv`, `outputs/wahoo_disagreement.csv`, `outputs/wahoo_track.csv` and processed GPS position CSVs for each phone. The raw appendix writes `outputs/raw/raw_quality_by_lap.csv` and `outputs/raw/raw_measurement_quality.png`.
@@ -50,3 +53,11 @@ Note: The raw appendix is a measurement-quality analysis, not a raw-pseudorange 
 6. Distances are haversine differences to the Wahoo GNSS trajectory, not absolute positioning errors. The track-to-track clock correction was estimated using a phone trajectory, so these are exploratory agreement metrics.
 7. No pseudorange solution or residual estimation was performed, raw observation availability was audited instead. This avoids overstating precision where receiver clocks and ephemerides are not independently validated.
 8. Missing Huawei lap 4 and gaps in the Pixel 3 XL Android `Fix,GPS` *callback stream* are preserved as missing callback observations, never imputed. These callback gaps must not be interpreted as missing receiver position solutions, see the separate NMEA validation.
+
+## Full-lap GNSS track overlays (report Appendix C)
+
+After running `reproduce.py`, run `python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps`. This creates `outputs/lap_maps/lap_1.png` through `lap_4.png` plus a 2-by-2 `four_laps_comparison.png` matching report Appendix C. Lines show **processed Android GPS-provider `Fix,GPS` positions** and the Wahoo BOLT GNSS track, rather than independent raw pseudorange solutions. Gaps over 2.5 seconds in phone fixes are not connected. The Huawei trace is absent on lap 4.
+
+**Time alignment:** `reproduce.py` has already applied the empirical **−43-second correction** to timestamps stored in `outputs/wahoo_track.csv`. The plotting script shifts original FIT-based lap boundaries by the same amount, but **does not shift the Wahoo track again**. The corrected figures replace an earlier exploratory visualization in which the offset was inadvertently applied twice. Wahoo is a comparison receiver, not surveyed ground truth; comparisons remain exploratory.
+
+**Privacy:** The script is safe to publish as source code; the original ZIPs, generated processed CSVs, and resulting figures trace a real cycling route. For that reason the repository omits those data and plotted images by default. Review any generated figure before sharing it publicly.
