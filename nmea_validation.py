@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Check Pixel 3 XL Lap 4: valid NMEA positions vs Android GNSS Logger callbacks.
 
-Reads source ZIP in memory; outputs only non-geolocating aggregate counts.
-Time window uses report's empirical Wahoo-to-Android -43 s alignment.
+Reads source ZIP in memory, outputs only non-geolocating aggregate counts.
 NMEA statement UTC clocks and callback arrival timestamps are distinct.
 """
 from __future__ import annotations
@@ -16,7 +15,7 @@ import zipfile
 
 LAP4_START = '2026-11-29 14:50:12'
 LAP4_END = '2026-11-29 14:56:44'
-WAHOO_TO_PHONE_MS = -43000
+WAHOO_TO_PHONE_MS = -43000 # apply correction
 
 def ms_local(s: str) -> int:
     return int(datetime.fromisoformat(s).replace(tzinfo=ZoneInfo('America/Los_Angeles')).timestamp()*1000) + WAHOO_TO_PHONE_MS
