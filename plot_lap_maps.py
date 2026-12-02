@@ -12,7 +12,6 @@ NOT independent raw pseudorange solutions or surveyed truth.
 
 Usage: python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps
 Produces four per-lap PNGs and four_laps_comparison.png.
-Be aware: published map figures can reveal your cycling route.
 """
 import argparse
 from pathlib import Path
