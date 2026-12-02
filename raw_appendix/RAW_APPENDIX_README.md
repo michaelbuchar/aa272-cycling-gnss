@@ -2,8 +2,7 @@
 
 This package extends the original report's pseudorange discussion with direct,
 non-geolocating diagnostics of the Android `Raw` records from the Pixel 2 and
-Pixel 3 XL in the November 29, 2026 cycling crossover. No raw location tracks
-or latitude/longitude coordinates are included in this archive.
+Pixel 3 cycling crossover.
 
 ## Run
 
@@ -26,10 +25,10 @@ The CSV and figure bundled here are the reference output.
 - Raw coverage: 1-second bins with at least one qualifying raw observation.
 - `C/N0`: the Android `Raw` Cn0DbHz field, median of raw rows in a lap.
 - `pseudorange-rate uncertainty`: the Android-reported
-  `PseudorangeRateUncertaintyMetersPerSecond` median, a *reported* uncertainty,
+  `PseudorangeRateUncertaintyMetersPerSecond` median, a reported uncertainty,
   not an empirical error or a true pseudorange residual.
-- Android GPS callback availability: GPS-only `Fix` events in the phone location stream. This is **not equivalent** to the availability of independently logged NMEA position solutions.
-- Recorded paths displayed in the appendix use GPS-only **processed** fixes,
+- Android GPS callback availability: GPS-only `Fix` events in the phone location stream. This is not equivalent to the availability of independently logged NMEA position solutions.
+- Recorded paths displayed in the appendix use GPS-only processed fixes,
   not an independently solved trajectory from raw pseudorange observations.
 
 ## Limitations
@@ -40,7 +39,7 @@ contain observations, not broadcast navigation ephemerides. A raw-derived
 standalone trajectory would require obtaining an appropriate nav file, clock
 and signal corrections, screening, and a validated positioning solver.
 
-The full study has one ride and a sequential crossover; observations are
+The full study has one ride and a sequential crossover, observations are
 correlated within satellite and time, and differences cannot be attributed
 solely to placement. The Wahoo is not surveyed ground truth.
 
