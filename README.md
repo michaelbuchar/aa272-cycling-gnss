@@ -4,7 +4,7 @@ This package accompanies the paper, *Cycling Phone Placement and Smartphone GNSS
 
 ## Input data
 
-For privacy, the three raw ZIP archives are **not** redistributed in this code bundle. Put these originals beside the scripts, using these exact names:
+For privacy, the three raw ZIP archives are not redistributed in this code bundle. Put these originals beside the scripts, using these exact names:
 
 - `gps_initial_test.zip`
 - `gps_bike_stationary.zip`
