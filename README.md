@@ -16,7 +16,7 @@ The ride ZIP must contain the Wahoo `.fit` file and all four Android GNSS Logger
 
 Requires Python 3.10+ (tested with Python 3); the code uses `pandas`, `numpy`, and `matplotlib`.
 
-Place the original private ZIP archives next to `reproduce.py` (see **Input data**). Run all commands from the repository root:
+Place the original private ZIP archives next to `reproduce.py` (see Input data). Run all commands from the repository root:
 
 ```bash
 python3 -m pip install -r requirements.txt
