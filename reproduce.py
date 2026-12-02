@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""AA272 reproducibility script. Requires gps_bike_full.zip and gps_bike_stationary.zip
-alongside this script. Does not publish the private location data.
-
-A -43 s Wahoo-to-phone timestamp correction was empirically selected by comparing
-spatial tracks; it is not externally calibrated. The 619318800000 ms Huawei
-correction is applied to historical GPS fixes, not to the source files.
+"""AA272 reproducibility script:
+Requires gps_bike_full.zip and gps_bike_stationary.zip
+Does not publish the private location data
+-43s timestamp correction was empirically selected by comparing spatial tracks, it is not externally calibrated.
+The 619318800000 ms Huawei correction is applied to historical GPS fixes, not to the source files.
 """
 import zipfile, os, csv, math, json, struct, collections, datetime
 import pandas as pd,numpy as np
