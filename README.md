@@ -54,7 +54,7 @@ Note: The raw appendix is a measurement-quality analysis, not a raw-pseudorange 
 7. No pseudorange solution or residual estimation was performed, raw observation availability was audited instead. This avoids overstating precision where receiver clocks and ephemerides are not independently validated.
 8. Missing Huawei lap 4 and gaps in the Pixel 3 XL Android `Fix,GPS` *callback stream* are preserved as missing callback observations, never imputed. These callback gaps must not be interpreted as missing receiver position solutions, see the separate NMEA validation.
 
-## Full-lap GNSS track overlays (report Appendix C)
+## Full-lap GNSS track overlays
 
 After running `reproduce.py`, run `python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps`. This creates `outputs/lap_maps/lap_1.png` through `lap_4.png` plus a 2-by-2 `four_laps_comparison.png` matching report Appendix C. Lines show processed Android GPS-provider `Fix,GPS` positions and the Wahoo BOLT GNSS track, rather than independent raw pseudorange solutions. Gaps over 2.5 seconds in phone fixes are not connected. The Huawei trace is absent on lap 4.
 
