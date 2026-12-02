@@ -56,8 +56,5 @@ Note: The raw appendix is a measurement-quality analysis, not a raw-pseudorange 
 
 ## Full-lap GNSS track overlays (report Appendix C)
 
-After running `reproduce.py`, run `python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps`. This creates `outputs/lap_maps/lap_1.png` through `lap_4.png` plus a 2-by-2 `four_laps_comparison.png` matching report Appendix C. Lines show **processed Android GPS-provider `Fix,GPS` positions** and the Wahoo BOLT GNSS track, rather than independent raw pseudorange solutions. Gaps over 2.5 seconds in phone fixes are not connected. The Huawei trace is absent on lap 4.
+After running `reproduce.py`, run `python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps`. This creates `outputs/lap_maps/lap_1.png` through `lap_4.png` plus a 2-by-2 `four_laps_comparison.png` matching report Appendix C. Lines show processed Android GPS-provider `Fix,GPS` positions and the Wahoo BOLT GNSS track, rather than independent raw pseudorange solutions. Gaps over 2.5 seconds in phone fixes are not connected. The Huawei trace is absent on lap 4.
 
-**Time alignment:** `reproduce.py` has already applied the empirical **−43-second correction** to timestamps stored in `outputs/wahoo_track.csv`. The plotting script shifts original FIT-based lap boundaries by the same amount, but **does not shift the Wahoo track again**. The corrected figures replace an earlier exploratory visualization in which the offset was inadvertently applied twice. Wahoo is a comparison receiver, not surveyed ground truth; comparisons remain exploratory.
-
-**Privacy:** The script is safe to publish as source code; the original ZIPs, generated processed CSVs, and resulting figures trace a real cycling route. For that reason the repository omits those data and plotted images by default. Review any generated figure before sharing it publicly.
