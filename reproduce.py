@@ -173,7 +173,9 @@ rows=[]
 for phone,gps in gpsdfs.items():
  for lap,a,b in win:
   w=wahoo[(wahoo.t>=a)&(wahoo.t<b)].drop_duplicates('t')
-  g=gps[(gps.t>=a-2000)&(gps.t<b+2000)].drop_duplicates('t')
+  # Preserve the full fix history for the 2.5-second interpolation gap check.
+  # Narrow lap trimming can falsely accept a boundary fix after a long outage.
+  g=gps.drop_duplicates('t')
   if len(w)<5 or len(g)<5:continue
   # interpolation of phone lat lon at Wahoo timestamps, require no gaps >2.5s
   jt=w.t.values
