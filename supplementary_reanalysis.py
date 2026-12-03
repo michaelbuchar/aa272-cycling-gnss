@@ -249,7 +249,8 @@ def analyze_nmea(archive,wahoo,phones,out):
     w=wahoo[(wahoo.t>=start)&(wahoo.t<end)].copy()
     nmea_dist=separations(w,nmea,-43)
     gps=phones['pixel_3']
-    gps=gps[(gps.t>=a-2000)&(gps.t<b+2000)]
+    # Use the full fix history, including boundary-adjacent fixes, for the
+    # same 2.5-second interpolation gap criterion as the offset sweep.
     gps_dist=separations(w,gps,-43)
     pd.DataFrame([
         {'stream':'Android Fix,GPS','records':len(gps[(gps.t>=a)&(gps.t<b)]),
