@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""AA272 supplementary checks for report Appendices D and E.
+"""AA272 supplementary checks for report Appendices D and E
 
 Prerequisite: run python3 reproduce.py with the private archives beside it
 Then run: python3 supplementary_reanalysis.py --archive gps_bike_full.zip --data-dir outputs
 
 Outputs contain only aggregate signal statistics, alignment errors and counts,
-no latitude/longitude locations, tracks, or original NMEA sentences are written.
+no latitude/longitude locations, tracks or original NMEA sentences are written.
 Wahoo timestamps in outputs/wahoo_track.csv have already been shifted -43 s.
 This script undoes that shift only for an independent offset sweep.
 No surveyed reference or independent raw-pseudorange position solution is used.
