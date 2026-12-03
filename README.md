@@ -37,6 +37,11 @@ python3 nmea_validation.py --archive gps_bike_full.zip --out outputs/nmea_summar
 
 # Generate four separate lap figures and a combined appendix figure
 python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps
+
+# Reproduce Appendix D/E: epoch weighting, satellite matching, lap-adjusted model,
+# elevation-bin checks, independent -55..-31 s clock sweeps, and NMEA UTC coverage
+python3 supplementary_reanalysis.py --archive gps_bike_full.zip --data-dir outputs \
+  --out-dir outputs/supplementary
 ```
 
 The main script writes `outputs/lap_metrics.csv`, `outputs/wahoo_disagreement.csv`, `outputs/wahoo_track.csv` and processed GPS position CSVs for each phone. The raw appendix writes `outputs/raw/raw_quality_by_lap.csv` and `outputs/raw/raw_measurement_quality.png`.
@@ -58,3 +63,9 @@ Note: The raw appendix is a measurement-quality analysis, not a raw-pseudorange 
 
 After running `reproduce.py`, run `python3 plot_lap_maps.py --data-dir outputs --out-dir outputs/lap_maps`. This creates `outputs/lap_maps/lap_1.png` through `lap_4.png` plus a 2-by-2 `four_laps_comparison.png` matching report Appendix C. Lines show processed Android GPS-provider `Fix,GPS` positions and the Wahoo BOLT GNSS track, rather than independent raw pseudorange solutions. Gaps over 2.5 seconds in phone fixes are not connected. The Huawei trace is absent on lap 4.
 
+
+## Reproducing the additional robustness analyses (Appendices D and E)
+
+Run `python3 reproduce.py` first. Next, run `python3 supplementary_reanalysis.py --archive gps_bike_full.zip --data-dir outputs --out-dir outputs/supplementary`. The script independently checks the pooled-row versus per-Status-epoch median C/N0 values, same-satellite-ID contrasts, satellite-elevation bins, and an **exploratory** phone/lap/placement additive least-squares model using the per-epoch cell medians. It also sweeps Wahoo timestamp shifts from -55 to -31 seconds, separately by phone and lap, and compares the Pixel 3 XL jersey lap's Android `Fix,GPS` positions with NMEA RMC UTC-derived positions. The output includes aggregate CSVs and diagnostic plots, but writes no geographic coordinates.
+
+**Interpretation and privacy:** The clock adjustment is estimated from tracks, not independently calibrated. The Wahoo is not surveyed ground truth, and neither the lateral-offset example nor the full-lap overlays estimate absolute position error; the cyclist's exact path within the roadway was not recorded. Phone vibration, rotation, and movement within pockets were unmeasured. The scripts require local private GNSS archives and generate private coordinate CSVs in `outputs/`, which is ignored by Git. Review outputs before sharing, and avoid publishing generated route figures without checking location privacy.
