@@ -69,3 +69,17 @@ After running `reproduce.py`, run `python3 plot_lap_maps.py --data-dir outputs -
 Run `python3 reproduce.py` first. Next, run `python3 supplementary_reanalysis.py --archive gps_bike_full.zip --data-dir outputs --out-dir outputs/supplementary`. The script independently checks the pooled-row versus per-Status-epoch median C/N0 values, same-satellite-ID contrasts, satellite-elevation bins, and an **exploratory** phone/lap/placement additive least-squares model using the per-epoch cell medians. It also sweeps Wahoo timestamp shifts from -55 to -31 seconds, separately by phone and lap, and compares the Pixel 3 XL jersey lap's Android `Fix,GPS` positions with NMEA RMC UTC-derived positions. The output includes aggregate CSVs and diagnostic plots, but writes no geographic coordinates.
 
 **Interpretation and privacy:** The clock adjustment is estimated from tracks, not independently calibrated. The Wahoo is not surveyed ground truth, and neither the lateral-offset example nor the full-lap overlays estimate absolute position error; the cyclist's exact path within the roadway was not recorded. Phone vibration, rotation, and movement within pockets were unmeasured. The scripts require local private GNSS archives and generate private coordinate CSVs in `outputs/`, which is ignored by Git. Review outputs before sharing, and avoid publishing generated route figures without checking location privacy.
+
+## Pixel 3 XL jersey-lap count definitions (Appendix E)
+
+The original analysis uses an empirically Wahoo-aligned Lap 4 window. **These counts are different statistics and should not be forced to equal one another:**
+
+| Count | Definition |
+| --- | --- |
+| 83 | Android `Fix,GPS` callbacks received within the lap window |
+| 394 | Valid NMEA RMC messages filtered by the Android *message-arrival timestamp* |
+| 393 | Distinct valid NMEA RMC positions filtered by embedded *NMEA UTC solution timestamp* (including the endpoint used in the supplementary comparison) |
+| 392 | NMEA UTC positions successfully paired with Wahoo for the trajectory comparison |
+| 32 | Android `Fix,GPS` positions successfully paired with Wahoo using the **full fix history** and a strict **less-than-2.5-second** interpolation-gap rule |
+
+The Android-to-Wahoo median separation for these 32 points is approximately **5.56 m**; the 392 NMEA-to-Wahoo matches give approximately **5.15 m**. Earlier exploratory calculations reported 33 Android matches because they trimmed the phone fixes to a narrow window before testing interpolation gaps, inadvertently accepting one boundary point across a seven-second gap. Both `reproduce.py` and `supplementary_reanalysis.py` now use the complete GPS fix timeline for that gap check. The change affects the match count but not the scientific conclusion; these are **relative receiver disagreements**, not surveyed position errors.
